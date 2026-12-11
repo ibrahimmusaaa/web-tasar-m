@@ -1,2 +1,2 @@
-# web-tasar-m
+# web-tasarim
 web tasarim temelleri ödevi buraya atılıcak
