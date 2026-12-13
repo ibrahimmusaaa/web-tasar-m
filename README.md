@@ -1,6 +1,6 @@
 # Uludağ Kahve Durağı
 
-1. lonca alternatif ödevim;
+# 10. hafta ödevi:
  
 **Canlı adres:** https://ibrahimmusa.com.tr/
  
