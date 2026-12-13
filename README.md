@@ -1,6 +1,6 @@
 # Uludağ Kahve Durağı
 
-# 10. hafta ödevi:
+## 10. hafta ödevi:
  
 **Canlı adres:** https://ibrahimmusa.com.tr/
  
@@ -33,4 +33,24 @@ Düzelttiğimiz 3 şey:
 
    
  <img width="638" height="521" alt="image" src="https://github.com/user-attachments/assets/918163bb-21d2-4238-8f93-26df662c358f" />
+
+ ## 11. Hafta ödevi:
+ 
+ 
+### Figma tasarımı
+
+ #figma bağlantım:
+ 
+**https://mauve-near-59615112.figma.site** 
+ 
+Ana sayfa tasarımında üst bant, kahraman, kartlar, içerik + yan sütun ve alt bilgi bulunur. Renkler ve yazı tipleri 10. haftanın stil rehberinden alındı.
+ 
+### Tasarımı koda uydurma
+
+ **görseller**
+ <img width="1905" height="958" alt="image" src="https://github.com/user-attachments/assets/dcc7a44b-85d3-4e13-ad0f-921f4316b03f" />
+
+<img width="2294" height="4096" alt="screenshot" src="https://github.com/user-attachments/assets/b0a9d8da-7a15-48dd-a62d-a9e915dd204b" />
+
+ 
 
