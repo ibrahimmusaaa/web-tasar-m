@@ -23,11 +23,14 @@
  
 ## Erişilebilirlik raporu
  
-**Lighthouse erişilebilirlik puanı:** ___ / 100
+**Lighthouse erişilebilirlik puanı:** 73 / 100
  
 Düzelttiğimiz 3 şey:
  
 1. **Alternatif metin:** Hakkımızda bölümündeki fotoğrafta `alt` yoktu, açıklayıcı bir metin ekledim.
 2. **Renk kontrastı:** Vurgu rengini #C65102'den #9A3B00'e değiştirip koyulaştırdık; buton ve fiyat yazıları daha rahat okunuyor.
 3. **Klavye odağı:** Koyu zeminde koyu odak çerçevesi görünmüyordu. Bu alanlarda çerçeveyi kırık beyaz yaptım.
- 
+
+   
+ <img width="638" height="521" alt="image" src="https://github.com/user-attachments/assets/918163bb-21d2-4238-8f93-26df662c358f" />
+
