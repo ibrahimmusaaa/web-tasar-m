@@ -383,6 +383,68 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 </dialog>
 
 <div id="toast" role="status"></div>
+
+
+index.html’de yapılan değişiklikler (12. hafta)
+
+Üç ekleme var, hiçbir satır silinmedi. Bunlar iyi istemin kodunun denetlenip düzeltilmiş hâli.
+
+1. CSS: /* YÖNETİCİ PANELİ */ satırının üstüne
+css
+/* İLETİŞİM FORMU */
+.yaz{padding:0 0 96px}
+.iform{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:var(--sutlu);border:2px solid var(--ikincil);border-radius:20px;padding:32px}
+.alan{display:flex;flex-direction:column;gap:6px}
+.iform .tam{grid-column:1/-1}
+.alan label{font-weight:700;font-size:16px}
+.alan input,.alan select,.alan textarea{width:100%;min-height:50px;border:2px solid var(--ikincil);border-radius:14px;background:var(--krema);color:var(--ana);font:inherit;font-size:16px;padding:10px 14px}
+.hata{color:var(--vurgu)}
+.alan [aria-invalid="true"]{border-width:4px;border-color:var(--vurgu)}
+.gizli{position:absolute;left:-9999px}
+#iDurum{margin-top:12px;font-weight:700}
+@media(max-width:760px){.iform{grid-template-columns:1fr;padding:24px 16px}}
+2. HTML: </main> satırının üstüne
+html
+  <section class="yaz" id="yaz">
+    <div class="wrap">
+      <h2 class="title">Bize yazın</h2>
+      <form class="iform" id="iForm" novalidate>
+        <div class="alan"><label for="iAd">Ad soyad</label><input id="iAd" name="ad" type="text" autocomplete="name" maxlength="60" required></div>
+        <div class="alan"><label for="iMail">E-posta</label><input id="iMail" name="eposta" type="email" autocomplete="email" maxlength="80" required></div>
+        <div class="alan tam"><label for="iKonu">Konu</label><select id="iKonu" name="konu" required><option value="">Seçin</option><option>Soru</option><option>Öneri</option><option>Şikâyet</option><option>Toplu sipariş</option></select></div>
+        <div class="alan tam"><label for="iMsj">Mesajınız</label><textarea id="iMsj" name="mesaj" rows="5" minlength="10" maxlength="1000" required></textarea></div>
+        <p class="gizli" aria-hidden="true"><label>Bu alanı boş bırakın <input name="web" tabindex="-1" autocomplete="off"></label></p>
+        <div class="tam"><button class="adm-btn" type="submit">Gönder</button><p id="iDurum" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+3. JavaScript: <script src="giris.js"></script> satırının altına
+html
+<script>
+(function(){
+  var f=document.getElementById('iForm'),d=document.getElementById('iDurum');
+  var kontrol=[
+    [f.ad,function(v){return v.length>=2;},'Ad soyad en az 2 harf olmalı.'],
+    [f.eposta,function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);},'Geçerli bir e-posta adresi yazın.'],
+    [f.konu,function(v){return v!=='';},'Bir konu seçin.'],
+    [f.mesaj,function(v){return v.length>=10;},'Mesaj en az 10 karakter olmalı.']
+  ];
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.web.value){return;}
+    var ilk=null;
+    kontrol.forEach(function(k){
+      var ok=k[1](k[0].value.trim());
+      k[0].setAttribute('aria-invalid',ok?'false':'true');
+      if(!ok&&!ilk){ilk=k;}
+    });
+    if(ilk){d.className='hata';d.textContent='Hata: '+ilk[2];ilk[0].focus();return;}
+    var govde='Ad: '+f.ad.value.trim()+'\nE-posta: '+f.eposta.value.trim()+'\n\n'+f.mesaj.value.trim();
+    location.href='mailto:uludagkahveduragi@gmail.com?subject='+encodeURIComponent('Web sitesi: '+f.konu.value)+'&body='+encodeURIComponent(govde);
+    d.className='';d.textContent='E-posta uygulamanız açıldı. Mesajı orada göndermeyi unutmayın.';
+  });
+})();
+</script>
 <script src="giris.js"></script>
 </body>
 </html>
